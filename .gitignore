@@ -1,0 +1,13 @@
+
+# Local database credentials
+config/database.php
+test-connection.php
+
+# Environment files
+.env
+
+# Temporary and system files
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
