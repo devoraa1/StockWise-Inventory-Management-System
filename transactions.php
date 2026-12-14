@@ -1,8 +1,10 @@
 
 <?php
+// Connect to the StockWise database.
 require_once __DIR__ . "/config/database.php";
 
 // Get all products for the transaction form.
+// The available quantity is displayed beside each product name.
 $products = $conn->query("
     SELECT product_id, product_name, quantity
     FROM products
@@ -10,6 +12,8 @@ $products = $conn->query("
 ");
 
 // Get transaction history.
+// The INNER JOIN retrieves the product name associated with each transaction.
+// Newest transactions are displayed first.
 $transactions = $conn->query("
     SELECT st.*, p.product_name
     FROM stock_transactions st
@@ -21,6 +25,7 @@ $transactions = $conn->query("
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <!-- Page information and required stylesheets -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Stock Transactions | StockWise</title>
@@ -31,7 +36,7 @@ $transactions = $conn->query("
 
 <div class="dashboard-layout">
 
-    <!-- SIDEBAR -->
+    <!-- SIDEBAR NAVIGATION -->
     <aside class="sidebar">
 
         <a href="index.php" class="brand">
@@ -55,9 +60,10 @@ $transactions = $conn->query("
 
     </aside>
 
-    <!-- MAIN CONTENT -->
+    <!-- MAIN PAGE CONTENT -->
     <main class="main-content">
 
+        <!-- PAGE HEADER -->
         <header class="topbar">
             <div>
                 <h2>Stock Transactions</h2>
@@ -65,7 +71,8 @@ $transactions = $conn->query("
             </div>
         </header>
 
-        <!-- NOTIFICATIONS -->
+        <!-- SUCCESS AND ERROR NOTIFICATIONS -->
+        <!-- Displays messages returned through the URL after a transaction. -->
         <?php if (isset($_GET["success"])): ?>
             <div class="notice success">
                 <?= htmlspecialchars($_GET["success"]) ?>
@@ -78,7 +85,7 @@ $transactions = $conn->query("
             </div>
         <?php endif; ?>
 
-        <!-- RECORD TRANSACTION -->
+        <!-- STOCK TRANSACTION FORM -->
         <section class="content-card">
 
             <div class="section-header">
@@ -88,10 +95,12 @@ $transactions = $conn->query("
                 </div>
             </div>
 
+            <!-- Submits transaction details to the add-transaction action. -->
             <form action="actions/add-transaction.php" method="POST">
 
                 <div class="form-grid">
 
+                    <!-- PRODUCT SELECTION -->
                     <div class="form-group">
                         <label for="product_id">Select Product</label>
 
@@ -108,6 +117,7 @@ $transactions = $conn->query("
                         </select>
                     </div>
 
+                    <!-- TRANSACTION TYPE SELECTION -->
                     <div class="form-group">
                         <label for="transaction_type">Transaction Type</label>
 
@@ -118,6 +128,7 @@ $transactions = $conn->query("
                         </select>
                     </div>
 
+                    <!-- TRANSACTION QUANTITY -->
                     <div class="form-group">
                         <label for="quantity">Quantity</label>
 
@@ -131,6 +142,7 @@ $transactions = $conn->query("
                         >
                     </div>
 
+                    <!-- OPTIONAL TRANSACTION NOTES -->
                     <div class="form-group">
                         <label for="notes">Notes (Optional)</label>
 
@@ -144,6 +156,7 @@ $transactions = $conn->query("
 
                 </div>
 
+                <!-- SUBMIT TRANSACTION -->
                 <button type="submit" class="primary-button">
                     Save Transaction
                 </button>
@@ -152,7 +165,7 @@ $transactions = $conn->query("
 
         </section>
 
-        <!-- TRANSACTION HISTORY -->
+        <!-- TRANSACTION HISTORY TABLE -->
         <section class="content-card">
 
             <div class="section-header">
@@ -177,18 +190,21 @@ $transactions = $conn->query("
 
                     <tbody>
 
+                        <!-- Display all retrieved transactions. -->
                         <?php if ($transactions && $transactions->num_rows > 0): ?>
 
                             <?php while ($transaction = $transactions->fetch_assoc()): ?>
 
                                 <tr>
 
+                                    <!-- DISPLAY PRODUCT NAME -->
                                     <td>
                                         <strong>
                                             <?= htmlspecialchars($transaction["product_name"]) ?>
                                         </strong>
                                     </td>
 
+                                    <!-- DISPLAY TRANSACTION TYPE -->
                                     <td>
                                         <?php if ($transaction["transaction_type"] === "Stock In"): ?>
                                             <span class="status-badge in">Stock In</span>
@@ -197,14 +213,17 @@ $transactions = $conn->query("
                                         <?php endif; ?>
                                     </td>
 
+                                    <!-- DISPLAY TRANSACTION QUANTITY -->
                                     <td>
                                         <?= number_format((int)$transaction["quantity"]) ?>
                                     </td>
 
+                                    <!-- DISPLAY NOTES OR A DASH IF EMPTY -->
                                     <td>
                                         <?= htmlspecialchars($transaction["notes"] ?? "—") ?>
                                     </td>
 
+                                    <!-- FORMAT AND DISPLAY TRANSACTION DATE -->
                                     <td>
                                         <?= date(
                                             "M d, Y h:i A",
@@ -216,6 +235,7 @@ $transactions = $conn->query("
 
                             <?php endwhile; ?>
 
+                        <!-- DISPLAY MESSAGE WHEN THERE ARE NO TRANSACTIONS -->
                         <?php else: ?>
 
                             <tr>
@@ -237,7 +257,7 @@ $transactions = $conn->query("
 
 </div>
 
-
+<!-- LOAD SIDEBAR AND THEME CONTROLS -->
 <script src="assets/js/ui-controls.js?v=1"></script>
 </body>
 </html>

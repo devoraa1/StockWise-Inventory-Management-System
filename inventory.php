@@ -1,21 +1,25 @@
 
 <?php
+// Connect to the StockWise database.
 require_once __DIR__ . "/config/database.php";
 
-// Fetch categories
+// Fetch all categories and arrange them alphabetically for the category dropdown.
 $categories = $conn->query("
     SELECT * FROM categories
     ORDER BY category_name ASC
 ");
 
-// Search functionality
+// Get the search keyword entered by the user.
 $search = trim($_GET["search"] ?? "");
 
-// Fetch products based on search
+// Fetch products based on the search keyword.
 if ($search !== "") {
 
+    // Add wildcard characters to allow partial matches.
     $keyword = "%" . $search . "%";
 
+    // Search product names, descriptions, and category names.
+    // LEFT JOIN connects products with their corresponding categories.
     $stmt = $conn->prepare("
         SELECT products.*, categories.category_name
         FROM products
@@ -27,6 +31,7 @@ if ($search !== "") {
         ORDER BY products.created_at DESC
     ");
 
+    // Bind the search keyword to the prepared statement.
     $stmt->bind_param("sss", $keyword, $keyword, $keyword);
     $stmt->execute();
 
@@ -34,6 +39,7 @@ if ($search !== "") {
 
 } else {
 
+    // If no search keyword is provided, retrieve all products.
     $products = $conn->query("
         SELECT products.*, categories.category_name
         FROM products
@@ -47,9 +53,12 @@ if ($search !== "") {
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <!-- Set the page character encoding and responsive layout. -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Inventory | StockWise</title>
+
+    <!-- Load the dashboard layout and lavender theme stylesheets. -->
     <link rel="stylesheet" href="assets/css/dashboard.css">
     <link rel="stylesheet" href="assets/css/lavender-theme.css?v=1">
 </head>
@@ -57,9 +66,10 @@ if ($search !== "") {
 
 <div class="dashboard-layout">
 
-    <!-- SIDEBAR -->
+    <!-- Sidebar navigation for accessing the different system pages. -->
     <aside class="sidebar">
 
+        <!-- StockWise branding and link to the landing page. -->
         <a href="index.php" class="brand">
             <span class="brand-icon">S</span>
             <span>StockWise</span>
@@ -67,6 +77,7 @@ if ($search !== "") {
 
         <p class="menu-label">MAIN MENU</p>
 
+        <!-- Navigation links with Inventory highlighted as the active page. -->
         <nav class="sidebar-nav">
             <a href="dashboard.php" class="nav-item">▦ Dashboard</a>
             <a href="inventory.php" class="nav-item active">▤ Inventory</a>
@@ -81,9 +92,10 @@ if ($search !== "") {
 
     </aside>
 
-    <!-- MAIN CONTENT -->
+    <!-- Main content area containing inventory management features. -->
     <main class="main-content">
 
+        <!-- Page heading and description. -->
         <header class="topbar">
             <div>
                 <h2>Inventory</h2>
@@ -91,7 +103,7 @@ if ($search !== "") {
             </div>
         </header>
 
-        <!-- PAGE INTRO -->
+        <!-- Page introduction and shortcut to the add product form. -->
         <section class="page-intro">
             <div>
                 <h1>Product Inventory</h1>
@@ -103,7 +115,7 @@ if ($search !== "") {
             </a>
         </section>
 
-        <!-- SUCCESS AND ERROR MESSAGES -->
+        <!-- Display success or error messages returned through the URL. -->
         <?php if (isset($_GET['success'])): ?>
             <div class="notice success">
                 <?= htmlspecialchars($_GET['success']) ?>
@@ -116,7 +128,7 @@ if ($search !== "") {
             </div>
         <?php endif; ?>
 
-        <!-- ADD PRODUCT FORM -->
+        <!-- Form section for adding new products to the inventory. -->
         <section class="inventory-panel" id="add-product">
 
             <div class="panel-heading">
@@ -126,10 +138,12 @@ if ($search !== "") {
                 </div>
             </div>
 
+            <!-- Submit new product information to the add-item action. -->
             <form action="actions/add-item.php" method="POST" class="product-form">
 
                 <div class="form-grid">
 
+                    <!-- Input for the product name. -->
                     <div class="form-group">
                         <label>Product Name</label>
                         <input
@@ -140,6 +154,7 @@ if ($search !== "") {
                         >
                     </div>
 
+                    <!-- Dropdown populated with categories retrieved from the database. -->
                     <div class="form-group">
                         <label>Category</label>
                         <select name="category_id">
@@ -154,6 +169,7 @@ if ($search !== "") {
                         </select>
                     </div>
 
+                    <!-- Input for the initial product quantity. -->
                     <div class="form-group">
                         <label>Quantity</label>
                         <input
@@ -165,6 +181,7 @@ if ($search !== "") {
                         >
                     </div>
 
+                    <!-- Input for the product's price per unit. -->
                     <div class="form-group">
                         <label>Unit Price (₱)</label>
                         <input
@@ -177,6 +194,7 @@ if ($search !== "") {
                         >
                     </div>
 
+                    <!-- Input for the minimum stock quantity before a low-stock alert. -->
                     <div class="form-group">
                         <label>Reorder Level</label>
                         <input
@@ -188,6 +206,7 @@ if ($search !== "") {
                         >
                     </div>
 
+                    <!-- Optional field for additional product information. -->
                     <div class="form-group">
                         <label>Description</label>
                         <input
@@ -199,6 +218,7 @@ if ($search !== "") {
 
                 </div>
 
+                <!-- Button for submitting and saving the new product. -->
                 <button type="submit" class="add-button">
                     Save Product
                 </button>
@@ -207,7 +227,7 @@ if ($search !== "") {
 
         </section>
 
-        <!-- ALL PRODUCTS -->
+        <!-- Section displaying all registered products in the database. -->
         <section class="inventory-panel">
 
             <div class="panel-heading">
@@ -217,7 +237,7 @@ if ($search !== "") {
                 </div>
             </div>
 
-            <!-- SEARCH FORM -->
+            <!-- Search form for finding products by name, category, or description. -->
             <form method="GET" action="inventory.php" class="search-form">
 
                 <input
@@ -231,6 +251,7 @@ if ($search !== "") {
                     Search
                 </button>
 
+                <!-- Display the Clear link only when a search is active. -->
                 <?php if ($search !== ""): ?>
                     <a href="inventory.php" class="action-link">
                         Clear
@@ -239,6 +260,7 @@ if ($search !== "") {
 
             </form>
 
+            <!-- Display the search keyword and number of matching products. -->
             <?php if ($search !== ""): ?>
                 <p style="margin-bottom: 15px; color: #748094; font-size: 13px;">
                     Search results for:
@@ -247,6 +269,7 @@ if ($search !== "") {
                 </p>
             <?php endif; ?>
 
+            <!-- Table containing product information and available actions. -->
             <div class="table-container">
 
                 <table>
@@ -264,11 +287,14 @@ if ($search !== "") {
 
                     <tbody>
 
+                    <!-- Check whether products are available before displaying the records. -->
                     <?php if ($products && $products->num_rows > 0): ?>
 
+                        <!-- Loop through each product retrieved from the database. -->
                         <?php while ($product = $products->fetch_assoc()): ?>
 
                             <?php
+                                // Determine the stock status based on the available quantity and reorder level.
                                 if ((int)$product['quantity'] === 0) {
                                     $status = "Out of Stock";
                                     $class = "out";
@@ -283,36 +309,44 @@ if ($search !== "") {
 
                             <tr>
 
+                                <!-- Display the product name. -->
                                 <td>
                                     <strong>
                                         <?= htmlspecialchars($product['product_name']) ?>
                                     </strong>
                                 </td>
 
+                                <!-- Display the category name or Uncategorized if none is assigned. -->
                                 <td>
                                     <?= htmlspecialchars($product['category_name'] ?? 'Uncategorized') ?>
                                 </td>
 
+                                <!-- Display the available quantity with number formatting. -->
                                 <td>
                                     <?= number_format($product['quantity']) ?>
                                 </td>
 
+                                <!-- Display the unit price in Philippine pesos. -->
                                 <td>
                                     ₱<?= number_format($product['unit_price'], 2) ?>
                                 </td>
 
+                                <!-- Display the product's reorder level. -->
                                 <td>
                                     <?= number_format($product['reorder_level']) ?>
                                 </td>
 
+                                <!-- Display the stock status using its corresponding CSS class. -->
                                 <td>
                                     <span class="status-badge <?= $class ?>">
                                         <?= $status ?>
                                     </span>
                                 </td>
 
+                                <!-- Provide actions for editing or deleting the product. -->
                                 <td>
 
+                                    <!-- Open the edit page for the selected product. -->
                                     <a
                                         class="action-link"
                                         href="edit-item.php?id=<?= (int)$product['product_id'] ?>"
@@ -320,6 +354,7 @@ if ($search !== "") {
                                         Edit
                                     </a>
 
+                                    <!-- Submit the product ID to the delete action after confirmation. -->
                                     <form
                                         action="actions/delete-item.php"
                                         method="POST"
@@ -347,6 +382,7 @@ if ($search !== "") {
 
                     <?php else: ?>
 
+                        <!-- Display a message when no products match the search or the inventory is empty. -->
                         <tr>
                             <td colspan="7" class="empty-state">
                                 <?php if ($search !== ""): ?>
@@ -371,7 +407,7 @@ if ($search !== "") {
 
 </div>
 
-
+<!-- Load JavaScript for the sidebar and theme controls. -->
 <script src="assets/js/ui-controls.js?v=1"></script>
 </body>
 </html>

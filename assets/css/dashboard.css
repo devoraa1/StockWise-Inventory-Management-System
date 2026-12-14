@@ -4,21 +4,25 @@
 /* =========================================
    STOCKWISE - LAYOUT AND COMPONENTS
    Theme colors are controlled by lavender-theme.css
+   This file contains the main layout and component styles.
 ========================================= */
 
 /* GLOBAL */
 
+/* Apply consistent spacing and sizing to all elements. */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+/* Set the general page height and enable smooth scrolling. */
 html {
     min-height: 100%;
     scroll-behavior: smooth;
 }
 
+/* Define the default font, background, and text color of the page. */
 body {
     min-height: 100vh;
     font-family: 'Inter', Arial, sans-serif;
@@ -27,21 +31,25 @@ body {
     color: var(--sw-text, #343047);
 }
 
+/* Remove the default underline from links. */
 a {
     color: inherit;
     text-decoration: none;
 }
 
+/* Use the same font throughout form controls and buttons. */
 button, input, select, textarea {
     font-family: inherit;
 }
 
+/* Display a pointer cursor when hovering over buttons. */
 button {
     cursor: pointer;
 }
 
 /* MAIN LAYOUT */
 
+/* Arrange the sidebar and main content horizontally. */
 .dashboard-layout {
     display: flex;
     min-height: 100vh;
@@ -50,6 +58,7 @@ button {
 
 /* SIDEBAR */
 
+/* Set the sidebar's width, spacing, background, and vertical layout. */
 .sidebar {
     width: 250px;
     min-width: 250px;
@@ -64,6 +73,7 @@ button {
     -webkit-backdrop-filter: blur(18px);
 }
 
+/* Style the StockWise brand name and its icon container. */
 .sidebar .brand {
     display: flex;
     align-items: center;
@@ -75,6 +85,7 @@ button {
     font-weight: 800;
 }
 
+/* Create the square background for the brand icon. */
 .brand-icon {
     width: 39px;
     height: 39px;
@@ -88,6 +99,7 @@ button {
     font-weight: 800;
 }
 
+/* Style the small labels that organize sidebar navigation. */
 .menu-label {
     margin: 0 10px 14px;
     color: var(--sw-muted, #817b98);
@@ -96,6 +108,7 @@ button {
     letter-spacing: 1.3px;
 }
 
+/* Arrange the sidebar navigation links vertically. */
 .sidebar-nav {
     display: flex;
     flex-direction: column;
@@ -104,6 +117,7 @@ button {
 
 /* SIDEBAR LINKS AND ICONS */
 
+/* Set the appearance and alignment of sidebar navigation links. */
 .sidebar-nav a,
 .sidebar-bottom a {
     display: flex;
@@ -124,12 +138,14 @@ button {
     transition: .2s ease;
 }
 
+/* Change the appearance of navigation links when hovered. */
 .sidebar-nav a:hover,
 .sidebar-bottom a:hover {
     background: var(--sw-hover, rgba(146,116,200,.10));
     color: var(--sw-primary-dark, #7456ad);
 }
 
+/* Highlight the navigation link for the currently active page. */
 .sidebar-nav a.active {
     background: var(--sw-active, rgba(146,116,200,.15));
     border-color: var(--sw-border, rgba(146,116,200,.18));
@@ -137,19 +153,23 @@ button {
     box-shadow: inset 3px 0 0 var(--sw-primary, #9274c8);
 }
 
+/* Set the default color of previously visited navigation links. */
 .sidebar-nav a:visited,
 .sidebar-bottom a:visited {
     color: var(--sw-muted, #817b98);
 }
 
+/* Keep the active navigation link highlighted after visiting it. */
 .sidebar-nav a.active:visited {
     color: var(--sw-primary-dark, #7456ad);
 }
 
+/* Push the bottom sidebar section toward the bottom. */
 .sidebar-bottom {
     margin-top: auto;
 }
 
+/* Set the size and alignment of navigation icons. */
 .nav-icon {
     display: inline-flex;
     align-items: center;
@@ -162,12 +182,14 @@ button {
 
 /* MAIN CONTENT */
 
+/* Allow the main content to occupy the remaining available space. */
 .main-content {
     flex: 1;
     min-width: 0;
     padding: 35px 42px;
 }
 
+/* Arrange the page title and other topbar elements. */
 .topbar {
     display: flex;
     align-items: center;
@@ -179,6 +201,7 @@ button {
     border-bottom: 1px solid var(--sw-border, rgba(146,116,200,.18));
 }
 
+/* Style the main headings inside the topbar. */
 .topbar h1,
 .topbar h2 {
     margin-bottom: 7px;
@@ -187,17 +210,20 @@ button {
     font-weight: 700;
 }
 
+/* Style the descriptive text below the topbar headings. */
 .topbar p {
     color: var(--sw-muted, #817b98);
     font-size: 13px;
     line-height: 1.6;
 }
 
+/* Align the elements displayed on the right side of the topbar. */
 .topbar-right {
     display: flex;
     align-items: center;
 }
 
+/* Create the container for the system status indicator. */
 .system-status {
     display: inline-flex;
     align-items: center;
@@ -211,6 +237,7 @@ button {
     font-weight: 600;
 }
 
+/* Display the small colored indicator beside the system status. */
 .status-dot {
     width: 8px;
     height: 8px;
@@ -221,6 +248,7 @@ button {
 
 /* PAGE INTRO */
 
+/* Arrange the page introduction and its action button. */
 .page-intro {
     display: flex;
     align-items: center;
@@ -229,6 +257,7 @@ button {
     margin-bottom: 27px;
 }
 
+/* Style the main heading of each page. */
 .page-intro h1 {
     margin-bottom: 8px;
     color: var(--sw-text, #343047);
@@ -237,6 +266,7 @@ button {
     letter-spacing: -.7px;
 }
 
+/* Style the descriptive text in the page introduction. */
 .page-intro p {
     color: var(--sw-muted, #817b98);
     font-size: 13px;
@@ -245,6 +275,7 @@ button {
 
 /* BUTTONS */
 
+/* Define the shared appearance of primary and add buttons. */
 .add-button,
 .primary-button {
     display: inline-flex;
@@ -264,6 +295,7 @@ button {
     box-shadow: 0 5px 14px rgba(116,86,173,.12);
 }
 
+/* Change the button color and position when hovered. */
 .add-button:hover,
 .primary-button:hover {
     background: var(--sw-primary-dark, #7456ad);
@@ -274,6 +306,7 @@ button {
 
 /* SUMMARY CARDS */
 
+/* Arrange the dashboard summary cards in a four-column grid. */
 .summary-grid,
 .summary-cards {
     display: grid;
@@ -283,6 +316,7 @@ button {
     margin-bottom: 28px;
 }
 
+/* Style each card that displays a summary or statistic. */
 .summary-card {
     min-width: 0;
     padding: 22px;
@@ -295,11 +329,13 @@ button {
     transition: .25s ease;
 }
 
+/* Add a slight lifting effect when a summary card is hovered. */
 .summary-card:hover {
     transform: translateY(-4px);
     box-shadow: 0 15px 32px rgba(60,45,90,.10);
 }
 
+/* Set the size and alignment of icons inside summary cards. */
 .summary-icon {
     width: 43px;
     height: 43px;
@@ -312,6 +348,7 @@ button {
     font-weight: 700;
 }
 
+/* Apply the shared icon background and text color. */
 .summary-icon.blue,
 .summary-icon.green,
 .summary-icon.orange,
@@ -320,6 +357,7 @@ button {
     color: var(--sw-primary-dark, #7456ad);
 }
 
+/* Style the labels displayed inside summary cards. */
 .summary-card p {
     margin-bottom: 9px;
     color: var(--sw-muted, #817b98);
@@ -327,6 +365,7 @@ button {
     font-weight: 500;
 }
 
+/* Emphasize the numerical values displayed in summary cards. */
 .summary-card h2 {
     margin-bottom: 7px;
     color: var(--sw-text, #343047);
@@ -334,6 +373,7 @@ button {
     font-weight: 800;
 }
 
+/* Style additional information inside summary cards. */
 .summary-card small,
 .summary-card span {
     color: var(--sw-primary, #9274c8);
@@ -342,6 +382,7 @@ button {
 
 /* CONTENT PANELS */
 
+/* Create the main containers used for inventory and page content. */
 .inventory-panel,
 .content-card {
     width: 100%;
@@ -355,6 +396,7 @@ button {
     -webkit-backdrop-filter: blur(14px);
 }
 
+/* Align the headings and optional actions inside content panels. */
 .panel-heading,
 .section-header {
     display: flex;
@@ -364,6 +406,7 @@ button {
     margin-bottom: 22px;
 }
 
+/* Style the titles of content sections. */
 .panel-heading h3,
 .section-header h2 {
     margin-bottom: 7px;
@@ -372,6 +415,7 @@ button {
     font-weight: 700;
 }
 
+/* Style the descriptive text below section headings. */
 .panel-heading p,
 .section-header p {
     color: var(--sw-muted, #817b98);
@@ -379,18 +423,21 @@ button {
     line-height: 1.6;
 }
 
+/* Style links displayed beside panel headings. */
 .panel-heading > a {
     color: var(--sw-primary, #9274c8);
     font-size: 12px;
     font-weight: 600;
 }
 
+/* Change the panel link color when hovered. */
 .panel-heading > a:hover {
     color: var(--sw-primary-dark, #7456ad);
 }
 
 /* TABLES */
 
+/* Create a scrollable container for tables that may be wider than the screen. */
 .table-container {
     width: 100%;
     overflow-x: auto;
@@ -399,6 +446,7 @@ button {
     border-radius: 10px;
 }
 
+/* Set the table width, minimum width, and text alignment. */
 .table-container table {
     width: 100%;
     min-width: 600px;
@@ -406,6 +454,7 @@ button {
     text-align: left;
 }
 
+/* Style table headers to distinguish them from table data. */
 .table-container th {
     padding: 15px 14px;
     background: var(--sw-table-head, rgba(146,116,200,.10));
@@ -418,6 +467,7 @@ button {
     white-space: nowrap;
 }
 
+/* Set the spacing and appearance of regular table cells. */
 .table-container td {
     padding: 16px 14px;
     color: var(--sw-text, #343047);
@@ -427,23 +477,28 @@ button {
     vertical-align: middle;
 }
 
+/* Add a smooth transition to table rows. */
 .table-container tbody tr {
     transition: .2s ease;
 }
 
+/* Highlight a table row when the mouse pointer is over it. */
 .table-container tbody tr:hover {
     background: var(--sw-hover, rgba(146,116,200,.07));
 }
 
+/* Emphasize important text inside table cells. */
 .table-container td strong {
     color: var(--sw-text, #343047);
     font-weight: 600;
 }
 
+/* Prevent the contents of the last table column from wrapping. */
 .table-container td:last-child {
     white-space: nowrap;
 }
 
+/* Display a centered message when a table has no records. */
 .empty-state {
     padding: 35px 15px !important;
     color: var(--sw-muted, #817b98) !important;
@@ -452,6 +507,7 @@ button {
 
 /* STATUS BADGES */
 
+/* Define the shared appearance of stock status labels. */
 .status-badge {
     display: inline-block;
     padding: 6px 10px;
@@ -462,18 +518,21 @@ button {
     white-space: nowrap;
 }
 
+/* Indicate products that have reached the low-stock level. */
 .status-badge.low {
     background: rgba(184,139,70,.13);
     border-color: rgba(184,139,70,.25);
     color: #98712F;
 }
 
+/* Indicate products that have no available stock. */
 .status-badge.out {
     background: rgba(189,104,96,.12);
     border-color: rgba(189,104,96,.25);
     color: #AD5E55;
 }
 
+/* Indicate stock-in transactions. */
 .status-badge.in {
     background: rgba(102,134,107,.12);
     border-color: rgba(102,134,107,.25);
@@ -482,11 +541,13 @@ button {
 
 /* FORMS */
 
+/* Allow product forms and forms inside content cards to use full width. */
 .product-form,
 .content-card form {
     width: 100%;
 }
 
+/* Arrange form fields into two equal columns. */
 .form-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -495,6 +556,7 @@ button {
     margin-bottom: 22px;
 }
 
+/* Stack each form label and input vertically. */
 .form-group {
     display: flex;
     flex-direction: column;
@@ -502,12 +564,14 @@ button {
     min-width: 0;
 }
 
+/* Style the labels above form fields. */
 .form-group label {
     color: var(--sw-text, #343047);
     font-size: 12px;
     font-weight: 600;
 }
 
+/* Apply consistent styling to form inputs, dropdowns, text areas, and search fields. */
 .form-group input,
 .form-group select,
 .form-group textarea,
@@ -525,22 +589,26 @@ button {
     transition: .2s ease;
 }
 
+/* Set the appearance of placeholder text inside form fields. */
 .form-group input::placeholder,
 .form-group textarea::placeholder,
 .search-form input::placeholder {
     color: var(--sw-muted, #817b98);
 }
 
+/* Set the background and text color of dropdown options. */
 .form-group select option {
     background: var(--sw-bg-soft, #fbf9ff);
     color: var(--sw-text, #343047);
 }
 
+/* Allow text areas to display more content and resize vertically. */
 .form-group textarea {
     min-height: 90px;
     resize: vertical;
 }
 
+/* Highlight form fields when the user selects or focuses on them. */
 .form-group input:focus,
 .form-group select:focus,
 .form-group textarea:focus,
@@ -549,12 +617,14 @@ button {
     box-shadow: 0 0 0 3px rgba(146,116,200,.14);
 }
 
+/* Add spacing above primary buttons inside content cards. */
 .content-card .primary-button {
     margin-top: 3px;
 }
 
 /* SEARCH */
 
+/* Arrange the search field and its related buttons in a flexible row. */
 .search-form {
     display: flex;
     align-items: center;
@@ -563,22 +633,26 @@ button {
     flex-wrap: wrap;
 }
 
+/* Allow the search input to expand while keeping a minimum width. */
 .search-form input {
     flex: 1;
     min-width: 220px;
     height: 42px;
 }
 
+/* Remove additional spacing from search buttons. */
 .search-form button {
     margin: 0;
 }
 
+/* Remove the right margin from action links inside the search form. */
 .search-form .action-link {
     margin-right: 0;
 }
 
 /* ACTION LINKS */
 
+/* Style links used for actions such as editing records. */
 .action-link {
     display: inline-block;
     margin-right: 10px;
@@ -588,16 +662,19 @@ button {
     white-space: nowrap;
 }
 
+/* Underline action links and darken their color when hovered. */
 .action-link:hover {
     color: var(--sw-primary-dark, #7456ad);
     text-decoration: underline;
 }
 
+/* Keep delete forms displayed inline with other table actions. */
 .delete-form {
     display: inline-block;
     margin: 0;
 }
 
+/* Style the delete buttons and delete links. */
 .delete-button,
 .delete-link {
     padding: 6px 10px;
@@ -610,6 +687,7 @@ button {
     cursor: pointer;
 }
 
+/* Darken the delete button background when hovered. */
 .delete-button:hover,
 .delete-link:hover {
     background: rgba(189,104,96,.18);
@@ -617,6 +695,7 @@ button {
 
 /* NOTIFICATIONS */
 
+/* Set the general layout of system messages. */
 .notice {
     padding: 13px 16px;
     margin: 18px 0;
@@ -625,12 +704,14 @@ button {
     line-height: 1.5;
 }
 
+/* Style messages that indicate a successful operation. */
 .notice.success {
     background: rgba(102,134,107,.12);
     border: 1px solid rgba(102,134,107,.25);
     color: #557557;
 }
 
+/* Style messages that indicate an error or failed operation. */
 .notice.error {
     background: rgba(189,104,96,.12);
     border: 1px solid rgba(189,104,96,.25);
@@ -639,17 +720,20 @@ button {
 
 /* RESPONSIVE DESIGN */
 
+/* Adjust the layout when the screen width is 1100px or smaller. */
 @media (max-width: 1100px) {
     .main-content {
         padding: 30px 25px;
     }
 
+    /* Display summary cards in two columns on medium screens. */
     .summary-grid,
     .summary-cards {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
+/* Adjust the sidebar, content, and forms for tablet-sized screens. */
 @media (max-width: 768px) {
     .sidebar {
         width: 205px;
@@ -661,6 +745,7 @@ button {
         padding: 25px 18px;
     }
 
+    /* Display form fields in a single column on smaller screens. */
     .form-grid {
         grid-template-columns: 1fr;
     }
@@ -671,11 +756,15 @@ button {
     }
 }
 
+/* Adjust the complete dashboard layout for mobile screens. */
 @media (max-width: 550px) {
+
+    /* Stack the sidebar above the main content. */
     .dashboard-layout {
         flex-direction: column;
     }
 
+    /* Make the sidebar occupy the full width of the screen. */
     .sidebar {
         width: 100%;
         min-width: 0;
@@ -687,6 +776,7 @@ button {
         margin-bottom: 20px;
     }
 
+    /* Allow navigation links to wrap into multiple rows. */
     .sidebar-nav {
         flex-direction: row;
         flex-wrap: wrap;
@@ -707,6 +797,7 @@ button {
         padding: 22px 14px;
     }
 
+    /* Align the topbar elements toward the beginning of the row. */
     .topbar {
         align-items: flex-start;
     }
@@ -716,6 +807,7 @@ button {
         font-size: 20px;
     }
 
+    /* Stack the page introduction elements vertically. */
     .page-intro {
         align-items: flex-start;
         flex-direction: column;
@@ -725,6 +817,7 @@ button {
         font-size: 23px;
     }
 
+    /* Display summary cards in one column on mobile screens. */
     .summary-grid,
     .summary-cards {
         grid-template-columns: 1fr;
@@ -739,6 +832,7 @@ button {
         align-items: flex-start;
     }
 
+    /* Make the search input occupy the full available width. */
     .search-form input {
         min-width: 100%;
     }

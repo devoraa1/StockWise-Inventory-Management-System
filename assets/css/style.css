@@ -1,4 +1,4 @@
-
+/* Import the Inter font used throughout the StockWise landing page. */
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
 /* =========================================
@@ -6,6 +6,7 @@
    Uses the unified lavender theme variables
 ========================================= */
 
+/* Main color variables for the light theme */
 :root {
     --navy: #343047;
     --blue: #9274c8;
@@ -22,7 +23,7 @@
     --border: rgba(160, 139, 204, .22);
 }
 
-/* Dark mode landing-page colors */
+/* Color variables used when dark mode is enabled */
 :root[data-theme="dark"] {
     --navy: #f0ebfa;
     --blue: #b59ae9;
@@ -39,22 +40,26 @@
     --border: rgba(190, 168, 235, .18);
 }
 
+/* Apply consistent spacing and sizing to all elements */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+/* Enable smooth scrolling when navigating between page sections */
 html {
     scroll-behavior: smooth;
 }
 
+/* Set the default font, background, and text color of the page */
 body {
     font-family: 'Inter', Arial, sans-serif;
     background: var(--white);
     color: var(--text);
 }
 
+/* Remove the default underline and inherit the surrounding text color */
 a {
     text-decoration: none;
     color: inherit;
@@ -64,6 +69,7 @@ a {
    NAVIGATION
 ========================================= */
 
+/* Arrange the logo, navigation links, and button horizontally */
 .navbar {
     min-height: 82px;
     padding: 0 8%;
@@ -74,6 +80,7 @@ a {
     border-bottom: 1px solid var(--border);
 }
 
+/* Align the logo icon and StockWise name */
 .logo {
     display: flex;
     align-items: center;
@@ -83,6 +90,7 @@ a {
     color: var(--navy);
 }
 
+/* Style the small icon displayed beside the logo */
 .logo-icon {
     width: 35px;
     height: 35px;
@@ -93,6 +101,7 @@ a {
     border-radius: 10px;
 }
 
+/* Arrange the navigation links and control their spacing */
 .nav-links {
     display: flex;
     gap: 35px;
@@ -101,14 +110,17 @@ a {
     font-weight: 500;
 }
 
+/* Add a smooth color transition when hovering over navigation links */
 .nav-links a {
     transition: color .2s ease;
 }
 
+/* Change the navigation link color when the mouse hovers over it */
 .nav-links a:hover {
     color: var(--caramel);
 }
 
+/* Style the main button in the navigation bar */
 .nav-button {
     background: var(--cocoa);
     color: #ffffff;
@@ -123,6 +135,7 @@ a {
    HERO SECTION
 ========================================= */
 
+/* Create the main landing-page section with text and a visual preview */
 .hero {
     min-height: 620px;
     padding: 90px 8%;
@@ -135,10 +148,12 @@ a {
         var(--background);
 }
 
+/* Limit the width of the introductory text content */
 .hero-content {
     max-width: 530px;
 }
 
+/* Style the small introductory label above the main heading */
 .eyebrow {
     color: var(--caramel);
     font-size: 11px;
@@ -147,6 +162,7 @@ a {
     text-transform: uppercase;
 }
 
+/* Control the appearance and spacing of the main landing-page heading */
 .hero h1 {
     margin: 23px 0;
     font-size: clamp(38px, 5vw, 58px);
@@ -155,10 +171,12 @@ a {
     color: var(--navy);
 }
 
+/* Highlight selected text inside the main heading */
 .hero h1 span {
     color: var(--caramel);
 }
 
+/* Style the descriptive paragraph below the main heading */
 .hero-content > p {
     color: var(--muted);
     line-height: 1.9;
@@ -167,6 +185,7 @@ a {
     margin-bottom: 30px;
 }
 
+/* Arrange the main call-to-action button and its contents */
 .primary-button {
     display: inline-flex;
     align-items: center;
@@ -180,12 +199,14 @@ a {
     transition: .2s ease;
 }
 
+/* Add a hover effect to the main and navigation buttons */
 .primary-button:hover,
 .nav-button:hover {
     background: var(--caramel);
     transform: translateY(-2px);
 }
 
+/* Arrange the small status message below the main button */
 .hero-note {
     margin-top: 30px;
     color: var(--muted);
@@ -195,6 +216,7 @@ a {
     gap: 9px;
 }
 
+/* Create the small circular indicator beside the status message */
 .status-dot {
     width: 8px;
     height: 8px;
@@ -206,11 +228,13 @@ a {
    STOCK SUMMARY CARD
 ========================================= */
 
+/* Center the stock summary preview inside the hero section */
 .hero-visual {
     display: flex;
     justify-content: center;
 }
 
+/* Style the card that displays the sample inventory summary */
 .visual-card {
     width: 100%;
     max-width: 460px;
@@ -221,6 +245,7 @@ a {
     box-shadow: 0 25px 65px rgba(40, 30, 65, .10);
 }
 
+/* Arrange the card header, list heading, and product rows */
 .visual-header,
 .list-heading,
 .product-row {
@@ -229,6 +254,7 @@ a {
     justify-content: space-between;
 }
 
+/* Style the smaller descriptive text inside the summary card */
 .visual-header small,
 .visual-stats small,
 .visual-list small {
@@ -236,16 +262,19 @@ a {
     font-size: 11px;
 }
 
+/* Set the appearance of the stock summary card heading */
 .visual-header h3 {
     margin-top: 7px;
     color: var(--navy);
 }
 
+/* Style the icon displayed in the summary card header */
 .visual-icon {
     color: var(--caramel);
     font-size: 27px;
 }
 
+/* Display the inventory statistics in two columns */
 .visual-stats {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -253,6 +282,7 @@ a {
     margin: 28px 0;
 }
 
+/* Style each individual inventory statistic box */
 .visual-stats > div {
     padding: 17px;
     background: var(--background);
@@ -260,31 +290,37 @@ a {
     border-radius: 11px;
 }
 
+/* Control the appearance of the numerical statistics */
 .visual-stats h2 {
     margin: 10px 0 5px;
     color: var(--navy);
     font-size: 27px;
 }
 
+/* Style the labels displayed below the inventory statistics */
 .visual-stats div > span {
     color: var(--text);
     font-size: 10px;
 }
 
+/* Separate the product list from the statistics above it */
 .visual-list {
     border-top: 1px solid var(--border);
     padding-top: 20px;
 }
 
+/* Add spacing below the product list heading */
 .list-heading {
     margin-bottom: 15px;
 }
 
+/* Style the title of the product list */
 .list-heading strong {
     font-size: 13px;
     color: var(--navy);
 }
 
+/* Arrange each product row and add spacing between its contents */
 .product-row {
     justify-content: flex-start;
     gap: 12px;
@@ -292,6 +328,7 @@ a {
     border-bottom: 1px solid var(--border);
 }
 
+/* Create the small icon container beside each sample product */
 .product-symbol {
     width: 35px;
     height: 35px;
@@ -302,21 +339,25 @@ a {
     border-radius: 9px;
 }
 
+/* Allow the product information to occupy the remaining row space */
 .product-row > div {
     flex: 1;
 }
 
+/* Display product names and descriptions on separate lines */
 .product-row strong,
 .product-row small {
     display: block;
 }
 
+/* Style the product name inside each product row */
 .product-row strong {
     font-size: 12px;
     margin-bottom: 4px;
     color: var(--navy);
 }
 
+/* Style the small stock quantity label beside a product */
 .stock-tag {
     padding: 5px 9px;
     border-radius: 6px;
@@ -329,17 +370,20 @@ a {
    FEATURES SECTION
 ========================================= */
 
+/* Add spacing around the section that presents system features */
 .features {
     padding: 100px 8%;
     background: var(--white);
 }
 
+/* Center the heading and description above the feature cards */
 .section-heading {
     text-align: center;
     max-width: 600px;
     margin: 0 auto 55px;
 }
 
+/* Style the headings in the features and about sections */
 .section-heading h2,
 .about h2 {
     margin: 18px 0;
@@ -348,6 +392,7 @@ a {
     color: var(--navy);
 }
 
+/* Set the appearance of the descriptive paragraphs in these sections */
 .section-heading p,
 .about p {
     color: var(--muted);
@@ -355,12 +400,14 @@ a {
     font-size: 14px;
 }
 
+/* Arrange the feature cards into three equal columns */
 .feature-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 22px;
 }
 
+/* Style each card that describes a StockWise feature */
 .feature-card {
     padding: 30px;
     background: var(--white);
@@ -369,12 +416,14 @@ a {
     transition: .25s ease;
 }
 
+/* Add a slight lifting effect when the user hovers over a feature card */
 .feature-card:hover {
     transform: translateY(-5px);
     box-shadow: 0 15px 35px rgba(40, 30, 65, .10);
     border-color: var(--champagne);
 }
 
+/* Create the icon container displayed inside each feature card */
 .feature-icon {
     width: 45px;
     height: 45px;
@@ -386,12 +435,14 @@ a {
     font-size: 22px;
 }
 
+/* Style the title of each feature card */
 .feature-card h3 {
     margin: 22px 0 12px;
     color: var(--navy);
     font-size: 16px;
 }
 
+/* Style the explanatory text inside each feature card */
 .feature-card p {
     color: var(--muted);
     font-size: 13px;
@@ -402,17 +453,20 @@ a {
    ABOUT SECTION
 ========================================= */
 
+/* Set the spacing, alignment, and background of the about section */
 .about {
     padding: 90px 8%;
     text-align: center;
     background: var(--background);
 }
 
+/* Limit the width of the about section heading and center it */
 .about h2 {
     max-width: 650px;
     margin: 18px auto;
 }
 
+/* Limit the width of the about section description and center it */
 .about p {
     max-width: 600px;
     margin: 0 auto 28px;
@@ -422,6 +476,7 @@ a {
    FOOTER
 ========================================= */
 
+/* Arrange the footer content horizontally at the bottom of the page */
 footer {
     padding: 28px 8%;
     display: flex;
@@ -432,6 +487,7 @@ footer {
     border-top: 1px solid var(--border);
 }
 
+/* Style the text displayed inside the footer */
 footer p {
     color: var(--muted);
     font-size: 12px;
@@ -441,6 +497,7 @@ footer p {
    RESPONSIVE DESIGN
 ========================================= */
 
+/* Adjust the layout for tablets and smaller screens */
 @media (max-width: 850px) {
     .hero {
         grid-template-columns: 1fr;
@@ -456,6 +513,7 @@ footer p {
     }
 }
 
+/* Adjust navigation, sections, and footer for mobile devices */
 @media (max-width: 600px) {
     .navbar {
         padding: 0 5%;
@@ -483,7 +541,7 @@ footer p {
         font-size: 27px;
     }
 
-    footer {
+    .footer {
         flex-direction: column;
         text-align: center;
     }
@@ -493,6 +551,7 @@ footer p {
    DARK MODE TEXT VISIBILITY
 ========================================= */
 
+/* Set the main text color for the landing-page sections in dark mode */
 :root[data-theme="dark"] .hero,
 :root[data-theme="dark"] .features,
 :root[data-theme="dark"] .about,
@@ -500,6 +559,7 @@ footer p {
     color: #f0ebfa;
 }
 
+/* Make headings and important text readable against dark backgrounds */
 :root[data-theme="dark"] .hero h1,
 :root[data-theme="dark"] .section-heading h2,
 :root[data-theme="dark"] .about h2,
@@ -512,11 +572,13 @@ footer p {
     color: #f0ebfa;
 }
 
+/* Highlight the main heading text and introductory label in dark mode */
 :root[data-theme="dark"] .hero h1 span,
 :root[data-theme="dark"] .eyebrow {
     color: #c7b2f2;
 }
 
+/* Adjust descriptive text to remain visible in dark mode */
 :root[data-theme="dark"] .hero-content > p,
 :root[data-theme="dark"] .hero-note,
 :root[data-theme="dark"] .section-heading p,
@@ -529,17 +591,20 @@ footer p {
     color: #c2b9d3;
 }
 
+/* Change the background and border colors of cards in dark mode */
 :root[data-theme="dark"] .visual-card,
 :root[data-theme="dark"] .feature-card {
     background: rgba(43, 35, 60, .78);
     border-color: rgba(190, 168, 235, .18);
 }
 
+/* Adjust the background and border of the statistics boxes in dark mode */
 :root[data-theme="dark"] .visual-stats > div {
     background: rgba(33, 27, 48, .85);
     border-color: rgba(190, 168, 235, .18);
 }
 
+/* Update product and feature icons and stock labels for dark mode */
 :root[data-theme="dark"] .product-symbol,
 :root[data-theme="dark"] .feature-icon,
 :root[data-theme="dark"] .stock-tag {
@@ -547,21 +612,25 @@ footer p {
     color: #e3d5ff;
 }
 
+/* Improve the visibility of the statistic labels in dark mode */
 :root[data-theme="dark"] .visual-stats div > span {
     color: #c2b9d3;
 }
 
+/* Change the logo icon colors for dark mode */
 :root[data-theme="dark"] .logo-icon {
     background: #b59ae9;
     color: #211b30;
 }
 
+/* Set the button colors when dark mode is enabled */
 :root[data-theme="dark"] .primary-button,
 :root[data-theme="dark"] .nav-button {
     background: #9274c8;
     color: #ffffff;
 }
 
+/* Change the button background when hovered over in dark mode */
 :root[data-theme="dark"] .primary-button:hover,
 :root[data-theme="dark"] .nav-button:hover {
     background: #a88bdc;

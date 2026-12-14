@@ -3,6 +3,7 @@
    STOCKWISE — UNIFIED LAVENDER GLASSMORPHISM
 ========================================= */
 
+/* Light theme variables used across the StockWise interface. */
 :root {
   color-scheme: light;
   --sw-bg: #f4efff;
@@ -22,6 +23,7 @@
   --sw-amber: #bd8a4d;
 }
 
+/* Override the theme variables when dark mode is active. */
 :root[data-theme="dark"] {
   color-scheme: dark;
   --sw-bg: #171421;
@@ -45,6 +47,7 @@
    GLOBAL
 ========================================= */
 
+/* Set the default sizing, scrolling, page colors, and shared font behavior. */
 * {
   box-sizing: border-box;
 }
@@ -81,6 +84,7 @@ textarea {
    SIDEBAR
 ========================================= */
 
+/* Style the main navigation area and its brand, links, and controls. */
 .sidebar {
   position: sticky;
   top: 0;
@@ -215,7 +219,7 @@ textarea {
   transform: translateY(-1px);
 }
 
-/* Collapsed sidebar */
+/* Collapsed sidebar: reduce its width and hide navigation text labels. */
 
 .dashboard-layout.sidebar-collapsed .sidebar {
   width: 82px;
@@ -253,6 +257,7 @@ textarea {
    MAIN CONTENT AND TOPBAR
 ========================================= */
 
+/* Control the spacing and appearance of the main page and topbar. */
 .main-content {
   min-width: 0;
   padding: 26px 32px 38px !important;
@@ -320,6 +325,7 @@ textarea {
    SUMMARY CARDS AND CONTENT PANELS
 ========================================= */
 
+/* Style dashboard statistics, report summaries, and content containers. */
 .summary-grid,
 .summary-cards,
 .report-summary {
@@ -422,6 +428,7 @@ textarea {
    TABLES
 ========================================= */
 
+/* Format inventory and report tables, including their headings and rows. */
 .table-container {
   overflow-x: auto;
   border: 1px solid var(--sw-border);
@@ -473,6 +480,7 @@ textarea {
    BUTTONS AND LINKS
 ========================================= */
 
+/* Apply consistent styling to primary actions, navigation buttons, and links. */
 .primary-button,
 .add-button,
 .nav-button,
@@ -511,6 +519,7 @@ button.primary-button {
    FORMS
 ========================================= */
 
+/* Keep form fields, placeholders, focus states, and labels consistent. */
 input,
 select,
 textarea {
@@ -540,6 +549,7 @@ label {
    STATUS BADGES AND NOTICES
 ========================================= */
 
+/* Use distinct colors for stock statuses and system notifications. */
 .status-badge.in {
   color: #438366 !important;
   background: #e3f4eb !important;
@@ -563,6 +573,7 @@ label {
    LANDING PAGE
 ========================================= */
 
+/* Style the public landing page navigation, hero, feature cards, and footer. */
 .navbar {
   position: relative;
   min-height: 76px;
@@ -667,6 +678,8 @@ footer {
 /* =========================================
    DARK MODE VISIBILITY IMPROVEMENTS
 ========================================= */
+
+/* Improve text and component contrast when the dark theme is enabled. */
 
 /* General dashboard text */
 :root[data-theme="dark"] .main-content,
@@ -861,6 +874,7 @@ footer {
    RESPONSIVE DESIGN
 ========================================= */
 
+/* Adjust the dashboard and landing page layouts for smaller screens. */
 @media (max-width:900px) {
   .sidebar {
     width: 220px;
@@ -884,6 +898,7 @@ footer {
   }
 }
 
+/* Rearrange the sidebar and content for mobile-sized screens. */
 @media (max-width:680px) {
   .dashboard-layout {
     display: block;
@@ -960,6 +975,7 @@ footer {
   }
 }
 
+/* Further simplify summary cards and controls on very narrow screens. */
 @media (max-width:420px) {
   .summary-grid,
   .summary-cards,

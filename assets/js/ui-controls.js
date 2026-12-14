@@ -1,9 +1,26 @@
+/* =========================================
+   STOCKWISE UI CONTROLS
+   Handles theme switching, sidebar navigation,
+   and sidebar collapse functionality.
+========================================= */
 
 (function () {
+  /* =========================================
+     THEME INITIALIZATION
+     Load the user's previously selected theme
+     and apply it when the page is opened.
+  ========================================= */
+
   const root = document.documentElement;
   const savedTheme = localStorage.getItem('stockwiseTheme');
 
   root.dataset.theme = savedTheme === 'dark' ? 'dark' : 'light';
+
+  /* =========================================
+     DASHBOARD SETUP
+     Standardize the sidebar branding, navigation
+     menu, and collapse button across dashboard pages.
+  ========================================= */
 
   function setupDashboard() {
     const layout = document.querySelector('.dashboard-layout');
@@ -11,7 +28,10 @@
 
     if (!layout || !sidebar) return;
 
-    // Normalize the brand block across every page.
+    /* Normalize the sidebar brand section.
+       Create a consistent brand name and subtitle
+       if the required brand-copy element is missing. */
+
     const brand = sidebar.querySelector('.brand');
 
     if (brand && !brand.querySelector('.brand-copy')) {
@@ -48,7 +68,10 @@
       }
     }
 
-    // Give every menu item a stable icon and text wrapper.
+    /* Configure sidebar navigation.
+       Assign the appropriate icon and label to each
+       menu link based on its PHP page filename. */
+
     const menu = sidebar.querySelector('.sidebar-nav');
 
     if (menu) {
@@ -90,7 +113,10 @@
       });
     }
 
-    // Create the sidebar toggle button.
+    /* Create and configure the sidebar toggle.
+       The button allows users to collapse or expand
+       the sidebar by clicking its arrow icon. */
+
     if (!sidebar.querySelector('.sidebar-toggle')) {
       const toggle = document.createElement('button');
 
@@ -126,7 +152,10 @@
       });
     }
 
-    // Restore the saved sidebar state.
+    /* Restore the sidebar's previous state.
+       Check localStorage to determine whether the
+       sidebar should start collapsed or expanded. */
+
     const collapsed =
       localStorage.getItem('stockwiseSidebarCollapsed') === 'true';
 
@@ -144,6 +173,12 @@
     }
   }
 
+  /* =========================================
+     THEME CONTROL
+     Create the light and dark mode button
+     and handle switching between the two themes.
+  ========================================= */
+
   function addThemeControl() {
     const host =
       document.querySelector('.topbar-right') ||
@@ -156,7 +191,9 @@
     button.type = 'button';
     button.className = 'theme-toggle';
 
-    // Display only the theme icon.
+    /* Update the theme button icon and accessibility
+       labels based on the currently active theme. */
+
     function paint() {
       const dark = root.dataset.theme === 'dark';
 
@@ -173,7 +210,10 @@
       );
     }
 
-    // Switch between Light Mode and Dark Mode.
+    /* Switch between light and dark mode when clicked.
+       Save the selected theme so it remains active
+       when the user opens another page. */
+
     button.addEventListener('click', () => {
       root.dataset.theme =
         root.dataset.theme === 'dark' ? 'light' : 'dark';
@@ -186,6 +226,12 @@
     paint();
     host.appendChild(button);
   }
+
+  /* =========================================
+     PAGE INITIALIZATION
+     Run the dashboard setup and create the theme
+     control after the HTML document has loaded.
+  ========================================= */
 
   document.addEventListener('DOMContentLoaded', () => {
     setupDashboard();
